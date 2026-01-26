@@ -1,0 +1,48 @@
+<div class="secao-cadastro">
+    <h3 class="cabecalho">📋 Cadastro de Produto</h3>
+
+    <div class="formulario-cadastro">
+        <div class="campo">
+            <label for="nomeProduto">NOME DO PRODUTO *</label>
+            <input type="text" id="nomeProduto" placeholder="Descrição do produto" class="input-nome"
+                [(ngModel)]="nomeProduto">
+        </div>
+
+        <div class="campo">
+            <label for="unidadeMedida">UNIDADE DE MEDIDA *</label>
+            <input type="text" id="unidadeMedida" placeholder="Unidade de medida do produto" class="input-unidade"
+                [(ngModel)]="unidadeMedida">
+        </div>
+
+        <div class="acoes">
+            <button class="btn-salvar" (click)="cadastrarProduto()"
+                [disabled]="!nomeProduto.trim() || !unidadeMedida.trim()" title="Salvar produto">
+                    💾 Cadastrar Produto
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="secao-lista" *ngIf="produtos.length > 0">
+    <h3 class="Cabeçalho">📦 Produtos Cadastrados</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome do Produto</th>
+                <th>Unidade de Medida</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let produto of produtos">
+                <td>{{produto.nomeProduto}}</td>
+                <td>{{produto.unidadeMedida}}</td>
+                <td> 
+                <button class="btn-excluir" (click)="excluirProduto(produto.id!)">
+                    ❌ Excluir
+                </button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
